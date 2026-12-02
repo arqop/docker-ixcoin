@@ -1,15 +1,39 @@
+secrets:
+  ixcoin_rpc_user:
+    environment: IXCOIN_RPC_USER
+  ixcoin_rpc_password:
+    environment: IXCOIN_RPC_PASSWORD
+
 services:
   ixcoin:
-    image: ghcr.io/arqop/ixcoin:v0.14.1
+    image: ghcr.io/arqop/ixcoin:v0.14.1-arqop1
     platform: linux/amd64
     init: true
     restart: unless-stopped
     stop_grace_period: 2m
     user: "10001:10001"
+    environment:
+      RPC_DAEMON: /usr/local/bin/ixcoind
+      RPC_CONF_FILE: /home/ixcoin/.ixcoin/ixcoin.conf
+    secrets:
+      - source: ixcoin_rpc_user
+        target: rpc_user
+      - source: ixcoin_rpc_password
+        target: rpc_password
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     ports:
       - "8337:8337"
     volumes:
       - ./ixcoin-data:/home/ixcoin/.ixcoin
-      - ./ixcoin.conf:/home/ixcoin/.ixcoin/ixcoin.conf:ro
+      - ./ixcoin.conf:/home/ixcoin/.ixcoin/ixcoin.conf:rw
+    networks:
+      ixcoin_rpc_backend:
+        ipv4_address: 10.240.18.2
+
+networks:
+  ixcoin_rpc_backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.240.18.0/24"

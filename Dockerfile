@@ -44,6 +44,7 @@ COPY --from=releases /out/bin/ /usr/local/bin/
 COPY licenses/upstream-COPYING /usr/share/doc/ixcoin/upstream-COPYING
 ENV HOME=/home/ixcoin LD_LIBRARY_PATH=/opt/ixcoin/lib
 WORKDIR /home/ixcoin
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/ixcoin/.ixcoin"]
 EXPOSE 8337
@@ -52,5 +53,5 @@ RUN ixcoind -version | grep -F v0.14.1 && ixcoin-cli -version | grep -F v0.14.1 
  && ! grep -F 'not found' /tmp/ixcoin-libraries \
  && rm /tmp/ixcoin-libraries
 HEALTHCHECK --interval=30s --timeout=10s --start-period=2m --retries=3 CMD ixcoin-cli -datadir=/home/ixcoin/.ixcoin -conf=/home/ixcoin/.ixcoin/ixcoin.conf getblockcount >/dev/null || exit 1
-ENTRYPOINT ["/usr/local/bin/ixcoind"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/ixcoin/.ixcoin", "-conf=/home/ixcoin/.ixcoin/ixcoin.conf", "-printtoconsole=1"]
