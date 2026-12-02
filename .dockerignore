@@ -1,0 +1,9 @@
+.git
+.github
+.dockerignore
+compose.yaml
+README.md
+LICENSE
+ixcoin.conf
+ixcoin.conf.example
+ixcoin-data/
