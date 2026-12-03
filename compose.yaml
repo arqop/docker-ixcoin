@@ -6,7 +6,7 @@ secrets:
 
 services:
   ixcoin:
-    image: ghcr.io/arqop/ixcoin:v0.14.1-arqop2
+    image: ghcr.io/arqop/ixcoin:v0.14.1-arqop3
     platform: linux/amd64
     init: true
     restart: unless-stopped
