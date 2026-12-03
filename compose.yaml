@@ -26,7 +26,6 @@ services:
       - "8337:8337"
     volumes:
       - ./ixcoin-data:/home/ixcoin/.ixcoin
-      - ./ixcoin.conf:/home/ixcoin/.ixcoin/ixcoin.conf:rw
     networks:
       ixcoin_rpc_backend:
         ipv4_address: 10.240.18.2
