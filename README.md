@@ -1,5 +1,7 @@
 # ARQOP iXcoin image
 
+[![Image build](https://github.com/arqop/docker-ixcoin/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-ixcoin/actions/workflows/publish.yml)
+
 Packages the upstream IXCoin v0.14.1 Linux x86_64 daemon and CLI binaries. The image verifies the release archive and the Berkeley DB compatibility package, and carries the legacy Boost, OpenSSL, miniupnpc and libevent ABIs required by the daemon. It does not compile IXCoin source.
 
 - Upstream: <https://github.com/IXCore/IXCoin>

@@ -4,6 +4,7 @@ port=8337
 rpcport=8338
 rpcbind=127.0.0.1
 rpcallowip=127.0.0.1
+rpcallowip=10.240.18.0/24
 upnp=0
 disablewallet=1
 # The DNS seeds have returned no addresses; use the independently verified fixed seed.

@@ -33,6 +33,7 @@ services:
 networks:
   ixcoin_rpc_backend:
     driver: bridge
+    enable_ipv6: true
     ipam:
       config:
         - subnet: "10.240.18.0/24"
